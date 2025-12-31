@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>우왕 크리스마스당</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        margin: 0;
+        overflow: hidden;
+        background: radial-gradient(
+          ellipse at bottom,
+          #1b2735 0%,
+          #090a0f 100%
+        );
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: flex-end;
+        font-family: "Gowun Batang", serif;
+      }
+
+      #snowCanvas {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 10;
+      }
+
+      #title {
+        position: absolute;
+        z-index: 9999;
+        top: 15%;
+        left: 50%;
+        transform: translateX(-50%);
+        margin: 0;
+        font-size: 3.5rem;
+        color: #fff;
+        text-align: center;
+        white-space: nowrap;
+        text-shadow: 0 0 10px #fff, 0 0 20px #ffd700, 0 0 40px #ffd700,
+          0 0 60px #ffae00;
+        animation: textFloat 3s ease-in-out infinite;
+        letter-spacing: 5px;
+      }
+
+      #title span {
+        display: block;
+        font-size: 1.2rem;
+        font-weight: 400;
+        margin-top: 10px;
+        letter-spacing: 2px;
+        opacity: 0.8;
+        text-shadow: 0 0 5px #fff;
+      }
+
+      @keyframes textFloat {
+        0%,
+        100% {
+          transform: translateX(-50%) translateY(0);
+        }
+        50% {
+          transform: translateX(-50%) translateY(-20px);
+        }
+      }
+
+      .tree-container {
+        position: relative;
+        bottom: 50px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.5));
+      }
+
+      .layer {
+        position: relative;
+        width: 0;
+        height: 0;
+        border-style: solid;
+        border-color: transparent transparent #0f5f31 transparent;
+        border-radius: 50px;
+        z-index: 2;
+      }
+      .layer-1 {
+        border-width: 0 80px 100px 80px;
+        margin-top: -20px;
+        z-index: 4;
+      }
+      .layer-2 {
+        border-width: 0 110px 130px 110px;
+        margin-top: -50px;
+        z-index: 3;
+        border-bottom-color: #0c4e28;
+      }
+      .layer-3 {
+        border-width: 0 140px 160px 140px;
+        margin-top: -60px;
+        z-index: 2;
+        border-bottom-color: #093d20;
+      }
+      .layer-4 {
+        border-width: 0 170px 190px 170px;
+        margin-top: -70px;
+        z-index: 1;
+        border-bottom-color: #073019;
+      }
+
+      .layer::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80%;
+        height: 20px;
+        bottom: -20px;
+        background: rgba(0, 0, 0, 0.3);
+        filter: blur(10px);
+        border-radius: 50%;
+        z-index: -1;
+      }
+
+      .trunk {
+        width: 50px;
+        height: 70px;
+        background: linear-gradient(to right, #3d2817, #5c3d24, #3d2817);
+        margin-top: -30px;
+        border-radius: 5px;
+        position: relative;
+        z-index: 0;
+      }
+
+      .star {
+        position: relative;
+        top: -10px;
+        width: 0;
+        height: 0;
+        border-right: 25px solid transparent;
+        border-bottom: 17.5px solid #ffd700;
+        border-left: 25px solid transparent;
+        transform: rotate(35deg);
+        z-index: 10;
+        filter: drop-shadow(0 0 20px #ffd700);
+        animation: glow 2s infinite alternate;
+      }
+      .star:before {
+        border-bottom: 20px solid #ffd700;
+        border-left: 7.5px solid transparent;
+        border-right: 7.5px solid transparent;
+        position: absolute;
+        height: 0;
+        width: 0;
+        top: -11.25px;
+        left: -16.25px;
+        display: block;
+        content: "";
+        transform: rotate(-35deg);
+      }
+      .star:after {
+        position: absolute;
+        display: block;
+        color: #ffd700;
+        top: 0.75px;
+        left: -26.25px;
+        width: 0px;
+        height: 0px;
+        border-right: 25px solid transparent;
+        border-bottom: 17.5px solid #ffd700;
+        border-left: 25px solid transparent;
+        transform: rotate(-70deg);
+        content: "";
+      }
+
+      .decoration {
+        position: absolute;
+        border-radius: 50%;
+        z-index: 5;
+      }
+      .ornament {
+        width: 18px;
+        height: 18px;
+        background: radial-gradient(
+          circle at 30% 30%,
+          #ffffff,
+          #ff0000 60%,
+          #660000 100%
+        );
+        box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+      }
+      .ornament.gold {
+        background: radial-gradient(
+          circle at 30% 30%,
+          #ffffff,
+          #ffd700 60%,
+          #998100 100%
+        );
+      }
+      .ornament.blue {
+        background: radial-gradient(
+          circle at 30% 30%,
+          #ffffff,
+          #0055ff 60%,
+          #002266 100%
+        );
+      }
+      .ornament.silver {
+        background: radial-gradient(
+          circle at 30% 30%,
+          #ffffff,
+          #c0c0c0 60%,
+          #666666 100%
+        );
+      }
+
+      .light {
+        width: 10px;
+        height: 10px;
+        background: #ff4500;
+        box-shadow: 0 0 15px 5px #ff4500;
+        animation: sparkle 1.5s infinite alternate;
+      }
+      .light.warm {
+        background: #ffbd3f;
+        box-shadow: 0 0 15px 5px #ffbd3f;
+        animation-duration: 2s;
+      }
+      .light.cool {
+        background: #4d94ff;
+        box-shadow: 0 0 15px 5px #4d94ff;
+        animation-duration: 1.8s;
+      }
+
+      .snow-ground {
+        position: absolute;
+        bottom: 0;
+        width: 100%;
+        height: 60px;
+        background: linear-gradient(to bottom, #e0e0e0, #ffffff);
+        border-radius: 50% 50% 0 0 / 20px 20px 0 0;
+        z-index: 1;
+      }
+      .gifts {
+        position: absolute;
+        bottom: 20px;
+        display: flex;
+        gap: 15px;
+        z-index: 2;
+      }
+      .gift {
+        width: 40px;
+        height: 40px;
+        background: #d32f2f;
+        position: relative;
+        box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+      }
+      .gift::before {
+        content: "";
+        position: absolute;
+        width: 100%;
+        height: 10px;
+        top: 15px;
+        left: 0;
+        background: #ffd700;
+      }
+      .gift::after {
+        content: "";
+        position: absolute;
+        width: 10px;
+        height: 100%;
+        left: 15px;
+        top: 0;
+        background: #ffd700;
+      }
+      .gift.blue {
+        background: #1976d2;
+      }
+      .gift.blue::before,
+      .gift.blue::after {
+        background: silver;
+      }
+
+      @keyframes glow {
+        from {
+          filter: drop-shadow(0 0 20px #ffd700) brightness(1);
+        }
+        to {
+          filter: drop-shadow(0 0 40px #ffd700) brightness(1.3);
+        }
+      }
+      @keyframes sparkle {
+        0% {
+          opacity: 0.7;
+          transform: scale(1);
+        }
+        100% {
+          opacity: 1;
+          transform: scale(1.3);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="snowCanvas"></canvas>
+
+    <h1 id="title">
+      메리 크리스마스
+      <span>솔크 축하드립니다 여러분</span>
+    </h1>
+
+    <div class="tree-container">
+      <div class="star"></div>
+      <div class="layer layer-1" id="layer1"></div>
+      <div class="layer layer-2" id="layer2"></div>
+      <div class="layer layer-3" id="layer3"></div>
+      <div class="layer layer-4" id="layer4"></div>
+      <div class="trunk"></div>
+    </div>
+
+    <div class="gifts">
+      <div class="gift"></div>
+      <div class="gift blue" style="height: 50px; margin-bottom: -10px"></div>
+      <div
+        class="gift"
+        style="width: 30px; height: 30px; background: #388e3c"
+      ></div>
+    </div>
+
+    <div class="snow-ground"></div>
+
+    <script>
+      const canvas = document.getElementById("snowCanvas");
+      const ctx = canvas.getContext("2d");
+      let width, height, snowflakes;
+
+      function initSnow() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = width;
+        canvas.height = height;
+        snowflakes = Array.from({ length: 200 }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          radius: Math.random() * 3 + 1,
+          speed: Math.random() * 2 + 1,
+          drift: Math.random() * 1 - 0.5,
+          opacity: Math.random() * 0.5 + 0.3,
+        }));
+      }
+
+      function drawSnow() {
+        ctx.clearRect(0, 0, width, height);
+        ctx.fillStyle = "white";
+        ctx.beginPath();
+        snowflakes.forEach((snow) => {
+          ctx.moveTo(snow.x, snow.y);
+          ctx.globalAlpha = snow.opacity;
+          ctx.arc(snow.x, snow.y, snow.radius, 0, Math.PI * 2);
+          snow.y += snow.speed;
+          snow.x += snow.drift;
+          if (snow.y > height) {
+            snow.y = -10;
+            snow.x = Math.random() * width;
+          }
+        });
+        ctx.fill();
+        requestAnimationFrame(drawSnow);
+      }
+
+      function decorateTree() {
+        const layers = [
+          { id: "layer1", count: 6, width: 140 },
+          { id: "layer2", count: 8, width: 200 },
+          { id: "layer3", count: 10, width: 260 },
+          { id: "layer4", count: 12, width: 320 },
+        ];
+        const ornamentTypes = ["red", "gold", "blue", "silver"];
+        const lightTypes = ["warm", "cool"];
+
+        layers.forEach((layerInfo) => {
+          const layerEl = document.getElementById(layerInfo.id);
+          for (let i = 0; i < layerInfo.count; i++) {
+            const isLight = Math.random() > 0.6;
+            const deco = document.createElement("div");
+            deco.classList.add("decoration");
+
+            const xPos = (Math.random() - 0.5) * layerInfo.width * 0.7;
+            const yPos = Math.random() * 80 + 20;
+            deco.style.left = `calc(50% + ${xPos}px)`;
+            deco.style.top = `${yPos}px`;
+            deco.style.animationDelay = `${Math.random() * 2}s`;
+
+            if (isLight) {
+              deco.classList.add(
+                "light",
+                lightTypes[Math.floor(Math.random() * lightTypes.length)]
+              );
+            } else {
+              deco.classList.add(
+                "ornament",
+                ornamentTypes[Math.floor(Math.random() * ornamentTypes.length)]
+              );
+            }
+            layerEl.appendChild(deco);
+          }
+        });
+      }
+
+      window.addEventListener("resize", initSnow);
+      initSnow();
+      drawSnow();
+      decorateTree();
+    </script>
+  </body>
+</html>
